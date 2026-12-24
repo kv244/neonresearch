@@ -67,7 +67,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0c0d0e;
@@ -79,7 +79,6 @@
       --accent-dim: rgba(57, 255, 20, 0.4);
       --accent-glow: rgba(57, 255, 20, 0.12);
       --neural-blue: #70a5fd;
-      --font-display: 'VT323', ui-monospace, monospace;
       --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
@@ -160,9 +159,18 @@
     }
 
     h2 {
-      font-family: var(--font-display);
-      font-weight: 400;
-      letter-spacing: 0.02em;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-shadow: 0 0 8px rgba(57, 255, 20, 0.45);
+      margin-bottom: 1.75rem;
+    }
+
+    h2::before {
+      content: "> ";
     }
 
     h3 {
@@ -191,19 +199,6 @@
 
     section {
       margin-bottom: 4rem;
-    }
-
-    h2 {
-      font-size: 1.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      text-shadow: 0 0 8px rgba(57, 255, 20, 0.55), 0 0 20px rgba(57, 255, 20, 0.18);
-      margin-bottom: 1.75rem;
-    }
-
-    h2::before {
-      content: "> ";
     }
 
     .about-layout {
