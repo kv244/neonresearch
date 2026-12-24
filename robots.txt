@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kv244.github.io/neonresearch/sitemap.xml
+Sitemap: https://www.neonresearch.id/sitemap.xml

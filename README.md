@@ -2,7 +2,7 @@
 
 NeonResearch laboratory homepage: applied AI, mathematical signal processing, and real-time audio systems.
 
-- **Site**: [https://kv244.github.io/neonresearch/](https://kv244.github.io/neonresearch/)
+- **Site**: [https://www.neonresearch.id/](https://www.neonresearch.id/)
 
 <a href="https://github.com/kv244/neonresearch">
   <img src="https://raw.githubusercontent.com/kv244/neonresearch/main/assets/branding/neonresearch-business-card.svg" width="420" alt="NeonResearch business card – Razvan Julian Petrescu, Principal">
