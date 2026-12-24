@@ -279,6 +279,17 @@
       background: radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(0, 0, 0, 0.35) 100%);
     }
 
+    /* Animated effects: a canvas drawn over the photo, removed once it has settled. */
+    .author-photo-fx {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 140px;
+      height: 140px;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
     @media (max-width: 640px) {
       .about-layout {
         flex-direction: column;
@@ -553,17 +564,180 @@
     </footer>
   </div>
   <script>
-    // Pick a random photo look on each load, avoiding the one shown last time.
+    // Each load shows the photo with one random colour look or animated effect, never the same twice in a row.
     (function () {
       var wrap = document.querySelector('.author-photo-wrap');
       if (!wrap) return;
+      var img = wrap.querySelector('.author-photo');
       var looks = ['neon-duotone', 'warm-tone', 'cool-tone', 'rim-glow'];
+      var effects = ['mosaic', 'melt', 'glitch', 'halftone', 'scan'];
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var choices = still || !window.IntersectionObserver ? looks : looks.concat(effects);
       var last = null;
       try { last = localStorage.getItem('author-photo-look'); } catch (e) {}
-      var pool = looks.filter(function (look) { return look !== last; });
+      var pool = choices.filter(function (c) { return c !== last; });
       var pick = pool[Math.floor(Math.random() * pool.length)];
-      wrap.setAttribute('data-look', pick);
       try { localStorage.setItem('author-photo-look', pick); } catch (e) {}
+      if (looks.indexOf(pick) >= 0) {
+        wrap.setAttribute('data-look', pick);
+        return;
+      }
+
+      var N = 280;          // canvas pixels: 2x the 140px slot
+      var DURATION = 3200;  // ms from first frame to the clear photo
+
+      function makeCanvas(w, h) {
+        var c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        return c;
+      }
+      function ease(t) { return t * t * (3 - 2 * t); }
+      function clamp(t) { return t < 0 ? 0 : t > 1 ? 1 : t; }
+
+      // Each builder returns draw(t), t from 0 to 1. At t = 1 it shows the untouched photo.
+      var builders = {
+        // Coarse pixel blocks that sharpen step by step.
+        mosaic: function (g) {
+          var small = makeCanvas(N, N), s = small.getContext('2d');
+          var steps = [28, 20, 14, 10, 7, 5, 3, 2, 1];
+          return function (t) {
+            var block = steps[Math.min(steps.length - 1, Math.floor(clamp((t - 0.15) / 0.8) * steps.length))];
+            var n = Math.ceil(N / block);
+            s.drawImage(img, 0, 0, n, n);
+            g.imageSmoothingEnabled = false;
+            g.drawImage(small, 0, 0, n, n, 0, 0, n * block, n * block);
+          };
+        },
+        // Pixel columns drip downwards, then climb back into place.
+        melt: function (g) {
+          var W = 7, drops = [];
+          for (var i = 0; i < N / W; i++) drops.push(0.15 + 0.85 * Math.random());
+          return function (t) {
+            var amount = t < 0.55 ? ease(clamp((t - 0.1) / 0.45)) : 1 - ease(clamp((t - 0.6) / 0.38));
+            var sw = img.naturalWidth / (N / W), sh = img.naturalHeight;
+            drops.forEach(function (drop, i) {
+              var dy = Math.round(drop * amount * N * 0.55 / W) * W;
+              if (dy) g.drawImage(img, i * sw, 0, sw, 2, i * W, 0, W, dy);
+              g.drawImage(img, i * sw, 0, sw, sh, i * W, dy, W, N);
+            });
+          };
+        },
+        // Red and blue channels drift apart and a few slices slide sideways.
+        glitch: function (g) {
+          var base = makeCanvas(N, N), b = base.getContext('2d');
+          b.drawImage(img, 0, 0, N, N);
+          var channels = ['#f00', '#0f0', '#00f'].map(function (colour) {
+            var c = makeCanvas(N, N), x = c.getContext('2d');
+            x.drawImage(base, 0, 0);
+            x.globalCompositeOperation = 'multiply';
+            x.fillStyle = colour;
+            x.fillRect(0, 0, N, N);
+            return c;
+          });
+          var slices = [], step = -1;
+          return function (t) {
+            var k = 1 - ease(clamp((t - 0.45) / 0.5));
+            var now = Math.floor(t * 18);  // new slice positions about six times a second
+            if (now !== step) {
+              step = now;
+              slices = [];
+              for (var i = 0; i < 5; i++) slices.push([Math.random() * N, 6 + Math.random() * 22, Math.random() - 0.5]);
+            }
+            g.fillStyle = '#000';
+            g.fillRect(0, 0, N, N);
+            g.globalCompositeOperation = 'lighter';
+            channels.forEach(function (c, i) { g.drawImage(c, (i - 1) * 14 * k, 0); });
+            g.globalCompositeOperation = 'source-over';
+            if (k > 0) slices.forEach(function (s) {
+              g.drawImage(g.canvas, 0, s[0], N, s[1], s[2] * 44 * k, s[0], N, s[1]);
+            });
+          };
+        },
+        // Neon-green halftone dots that give way to the photo.
+        halftone: function (g) {
+          var CELL = 7, n = N / CELL;
+          var small = makeCanvas(n, n), s = small.getContext('2d');
+          s.drawImage(img, 0, 0, n, n);
+          var d = s.getImageData(0, 0, n, n).data;
+          var dots = makeCanvas(N, N), x = dots.getContext('2d');
+          x.fillStyle = '#0c0d0e';
+          x.fillRect(0, 0, N, N);
+          x.fillStyle = '#b6ffa8';
+          for (var row = 0; row < n; row++) {
+            for (var col = 0; col < n; col++) {
+              var p = 4 * (row * n + col);
+              var light = (0.3 * d[p] + 0.59 * d[p + 1] + 0.11 * d[p + 2]) / 255;
+              x.beginPath();
+              x.arc((col + 0.5) * CELL, (row + 0.5) * CELL, CELL * 0.66 * Math.sqrt(light), 0, 2 * Math.PI);
+              x.fill();
+            }
+          }
+          return function (t) {
+            g.drawImage(img, 0, 0, N, N);
+            g.globalAlpha = 1 - ease(clamp((t - 0.55) / 0.4));
+            g.drawImage(dots, 0, 0);
+            g.globalAlpha = 1;
+          };
+        },
+        // A scan bar sweeps down, turning a dim green scanline image into the photo.
+        scan: function (g) {
+          return function (t) {
+            var y = Math.round(ease(clamp((t - 0.15) / 0.8)) * (N + 8));
+            g.drawImage(img, 0, 0, N, N);
+            g.save();
+            g.beginPath();
+            g.rect(0, y, N, N);
+            g.clip();
+            g.globalCompositeOperation = 'multiply';
+            g.fillStyle = '#2a9a1a';
+            g.fillRect(0, 0, N, N);
+            g.globalCompositeOperation = 'source-over';
+            g.fillStyle = 'rgba(0, 0, 0, 0.55)';
+            for (var row = 0; row < N; row += 6) g.fillRect(0, row, N, 3);
+            g.restore();
+            if (y > 0 && y < N) {
+              g.fillStyle = '#39ff14';
+              g.fillRect(0, y - 2, N, 4);
+            }
+          };
+        }
+      };
+
+      function start() {
+        var canvas = makeCanvas(N, N);
+        canvas.className = 'author-photo-fx';
+        canvas.setAttribute('aria-hidden', 'true');
+        var draw;
+        try {
+          draw = builders[pick](canvas.getContext('2d'));
+          draw(0);
+        } catch (e) {
+          return;  // leave the plain photo
+        }
+        wrap.appendChild(canvas);
+        var began = null;
+        function frame(now) {
+          if (began === null) began = now;
+          var t = (now - began) / DURATION;
+          if (t >= 1) {
+            canvas.remove();
+            return;
+          }
+          draw(t);
+          requestAnimationFrame(frame);
+        }
+        // The photo is below the fold, so wait until it is on screen.
+        var seen = new IntersectionObserver(function (entries) {
+          if (!entries[0].isIntersecting) return;
+          seen.disconnect();
+          requestAnimationFrame(frame);
+        }, { threshold: 0.6 });
+        seen.observe(wrap);
+      }
+
+      if (img.complete && img.naturalWidth) start();
+      else img.addEventListener('load', start);
     })();
   </script>
 </body>
