@@ -564,7 +564,8 @@
     </footer>
   </div>
   <script>
-    // Each load shows the photo with one random colour look or animated effect, never the same twice in a row.
+    // The photo gets a random colour look or animated effect on load, then a new one every couple of seconds
+    // while it is on screen, never the same twice in a row. Reduced motion: one colour look, no timer.
     (function () {
       var wrap = document.querySelector('.author-photo-wrap');
       if (!wrap) return;
@@ -572,19 +573,26 @@
       var looks = ['neon-duotone', 'warm-tone', 'cool-tone', 'rim-glow'];
       var effects = ['mosaic', 'melt', 'glitch', 'halftone', 'scan'];
       var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var choices = still || !window.IntersectionObserver ? looks : looks.concat(effects);
+      var animate = !still && !!window.IntersectionObserver;
+      var choices = animate ? looks.concat(effects) : looks;
       var last = null;
       try { last = localStorage.getItem('author-photo-look'); } catch (e) {}
-      var pool = choices.filter(function (c) { return c !== last; });
-      var pick = pool[Math.floor(Math.random() * pool.length)];
-      try { localStorage.setItem('author-photo-look', pick); } catch (e) {}
-      if (looks.indexOf(pick) >= 0) {
-        wrap.setAttribute('data-look', pick);
+
+      function choose() {
+        var pool = choices.filter(function (c) { return c !== last; });
+        last = pool[Math.floor(Math.random() * pool.length)];
+        try { localStorage.setItem('author-photo-look', last); } catch (e) {}
+        return last;
+      }
+
+      if (!animate) {
+        wrap.setAttribute('data-look', choose());
         return;
       }
 
       var N = 280;          // canvas pixels: 2x the 140px slot
-      var DURATION = 3200;  // ms from first frame to the clear photo
+      var INTERVAL = 2000;  // ms between changes
+      var DURATION = 1600;  // ms an effect runs before the clear photo shows again
 
       function makeCanvas(w, h) {
         var c = document.createElement('canvas');
@@ -638,7 +646,7 @@
           var slices = [], step = -1;
           return function (t) {
             var k = 1 - ease(clamp((t - 0.45) / 0.5));
-            var now = Math.floor(t * 18);  // new slice positions about six times a second
+            var now = Math.floor(t * 9);   // new slice positions about six times a second
             if (now !== step) {
               step = now;
               slices = [];
@@ -708,32 +716,66 @@
         var canvas = makeCanvas(N, N);
         canvas.className = 'author-photo-fx';
         canvas.setAttribute('aria-hidden', 'true');
-        var draw;
-        try {
-          draw = builders[pick](canvas.getContext('2d'));
-          draw(0);
-        } catch (e) {
-          return;  // leave the plain photo
+        var g = canvas.getContext('2d');
+        var raf = 0, timer = 0;
+
+        function clear() {
+          cancelAnimationFrame(raf);
+          canvas.remove();
+          wrap.removeAttribute('data-look');
         }
-        wrap.appendChild(canvas);
-        var began = null;
-        function frame(now) {
-          if (began === null) began = now;
-          var t = (now - began) / DURATION;
-          if (t >= 1) {
-            canvas.remove();
+
+        function show() {
+          var pick = choose();
+          clear();
+          if (looks.indexOf(pick) >= 0) {
+            wrap.setAttribute('data-look', pick);
             return;
           }
-          draw(t);
-          requestAnimationFrame(frame);
+          var draw;
+          try {
+            g.save();  // each effect starts from a clean context
+            draw = builders[pick](g);
+            draw(0);
+            g.restore();
+          } catch (e) {
+            return;  // leave the plain photo
+          }
+          wrap.appendChild(canvas);
+          var began = null;
+          function frame(now) {
+            if (began === null) began = now;
+            var t = (now - began) / DURATION;
+            if (t >= 1) {
+              canvas.remove();
+              return;
+            }
+            g.save();
+            draw(t);
+            g.restore();
+            raf = requestAnimationFrame(frame);
+          }
+          raf = requestAnimationFrame(frame);
         }
-        // The photo is below the fold, so wait until it is on screen.
-        var seen = new IntersectionObserver(function (entries) {
-          if (!entries[0].isIntersecting) return;
-          seen.disconnect();
-          requestAnimationFrame(frame);
-        }, { threshold: 0.6 });
-        seen.observe(wrap);
+
+        // Run the timer only while the photo is on screen and the tab is visible.
+        var onScreen = false;
+        function update() {
+          var run = onScreen && !document.hidden;
+          if (run && !timer) {
+            show();
+            timer = setInterval(show, INTERVAL);
+          } else if (!run && timer) {
+            clearInterval(timer);
+            timer = 0;
+            clear();
+          }
+        }
+        new IntersectionObserver(function (entries) {
+          onScreen = entries[entries.length - 1].isIntersecting;
+          update();
+        }, { threshold: 0.6 }).observe(wrap);
+        document.addEventListener('visibilitychange', update);
       }
 
       if (img.complete && img.naturalWidth) start();
