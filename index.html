@@ -67,7 +67,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0c0d0e;
@@ -79,8 +79,8 @@
       --accent-dim: rgba(57, 255, 20, 0.4);
       --accent-glow: rgba(57, 255, 20, 0.12);
       --neural-blue: #70a5fd;
-      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'IBM Plex Mono', monospace;
+      --font-display: 'VT323', ui-monospace, monospace;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -88,7 +88,8 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: var(--font-sans);
+      font-family: var(--font-mono);
+      font-size: 15px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       padding: 3rem 1.5rem;
@@ -158,13 +159,18 @@
       margin-left: 0.35rem;
     }
 
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
     h1 {
-      font-size: 2.25rem;
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      line-height: 1.25;
+      font-size: 2.5rem;
+      line-height: 1.15;
       color: #ffffff;
       margin-bottom: 1.25rem;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
     }
 
     .lead {
@@ -179,12 +185,16 @@
     }
 
     h2 {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
+      font-size: 1.85rem;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      text-shadow: 0 0 8px rgba(57, 255, 20, 0.35);
       margin-bottom: 1.75rem;
+    }
+
+    h2::before {
+      content: "> ";
     }
 
     .about-layout {
@@ -217,8 +227,8 @@
     @media (max-width: 640px) {
       .about-layout {
         flex-direction: column;
-        align-items: center;
-        text-align: center;
+        align-items: flex-start;
+        text-align: left;
       }
     }
 
@@ -256,9 +266,10 @@
     }
 
     .project-title {
-      font-size: 1.2rem;
-      font-weight: 500;
+      font-family: var(--font-display);
+      font-size: 1.85rem;
       color: #fff;
+      letter-spacing: 0.02em;
     }
 
     .project-badge {
@@ -331,8 +342,7 @@
     }
 
     .focus-item h3 {
-      font-size: 1rem;
-      font-weight: 500;
+      font-size: 1.4rem;
       color: #fff;
       margin-bottom: 0.5rem;
     }
@@ -384,23 +394,6 @@
       <h1>Applied intelligence, mathematical signal processing, and real-time audio systems.</h1>
       <p class="lead">An independent engineering laboratory building deterministic, high-performance computing systems and AI-augmented creative software.</p>
     </header>
-
-    <section>
-      <h2>About</h2>
-      <div class="about-layout">
-        <a href="https://www.linkedin.com/in/julianpetrescu" target="_blank" rel="noopener noreferrer" class="author-photo-wrap" aria-label="Razvan Julian Petrescu on LinkedIn">
-          <img src="./assets/images/julian-petrescu.jpg" alt="Razvan Julian Petrescu" class="author-photo" width="140" height="140" />
-        </a>
-        <div class="prose">
-          <p>
-            <strong>NeonResearch</strong> is created and led by <strong><a href="https://www.linkedin.com/in/julianpetrescu" target="_blank" rel="noopener noreferrer">Razvan Julian Petrescu</a></strong>. We build verifiable, open-source audio architectures and explore machine learning methods for complex parameter spaces, waveform synthesis, and real-time sound design.
-          </p>
-          <p>
-            Our work bridges computational theory and running binaries—from zero-delay feedback analog modeling in C++20 to reinforcement learning and self-play systems. Connect on <a href="https://www.linkedin.com/in/julianpetrescu" target="_blank" rel="noopener noreferrer">LinkedIn</a> or follow ongoing research on <a href="https://github.com/kv244" target="_blank" rel="noopener noreferrer">GitHub</a>.
-          </p>
-        </div>
-      </div>
-    </section>
 
     <section>
       <h2>Selected Projects</h2>
@@ -468,6 +461,23 @@
         <div class="focus-item">
           <h3>Open Pedagogical Tools</h3>
           <p>Software coupled directly with mathematical derivations and transparent code views.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <div class="about-layout">
+        <a href="https://www.linkedin.com/in/julianpetrescu" target="_blank" rel="noopener noreferrer" class="author-photo-wrap" aria-label="Razvan Julian Petrescu on LinkedIn">
+          <img src="./assets/images/julian-petrescu.jpg" alt="Razvan Julian Petrescu" class="author-photo" width="140" height="140" />
+        </a>
+        <div class="prose">
+          <p>
+            <strong><a href="https://www.linkedin.com/in/julianpetrescu" target="_blank" rel="noopener noreferrer">Razvan Julian Petrescu</a></strong> is the principal of <strong>NeonResearch</strong>. The studio builds verifiable, open-source audio architectures and explores machine learning methods for complex parameter spaces, waveform synthesis, and real-time sound design.
+          </p>
+          <p>
+            Our work bridges computational theory and running binaries—from zero-delay feedback analog modeling in C++20 to reinforcement learning and self-play systems. Connect on <a href="https://www.linkedin.com/in/julianpetrescu" target="_blank" rel="noopener noreferrer">LinkedIn</a> or follow ongoing research on <a href="https://github.com/kv244" target="_blank" rel="noopener noreferrer">GitHub</a>.
+          </p>
         </div>
       </div>
     </section>
