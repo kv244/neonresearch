@@ -238,6 +238,21 @@
       border-color: rgba(112, 165, 253, 0.25);
     }
 
+    .video-preview-wrap {
+      margin: 1.25rem 0;
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-preview-wrap video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
     .project-desc {
       color: var(--text-muted);
       font-size: 0.95rem;
@@ -354,6 +369,12 @@
         <p class="project-desc">
           Open-source learning synthesizer and pedagogical companion textbook. Virtual analog, sample, and granular engines with zero-delay state-variable filters, Volterra non-linear kernels, and live C++ code inspection.
         </p>
+        <div class="video-preview-wrap">
+          <video controls playsinline preload="metadata" poster="https://kv244.github.io/NeonSynth/assets/images/social-preview.png" aria-label="NeonSynth v1.18.3 Architectural Teaser">
+            <source src="neonsynth-teaser-v1.18.3.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
         <div class="project-links">
           <a href="https://kv244.github.io/NeonSynth/">Project Page</a>
           <a href="https://github.com/kv244/NeonSynth">Source Code</a>
