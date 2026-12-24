@@ -229,6 +229,56 @@
       transform: scale(1.02);
     }
 
+    /* Colour looks: applied by the script at the end of <body>; without JS the photo shows unchanged. */
+    .author-photo-wrap[data-look] {
+      isolation: isolate;
+      border-radius: 8px;
+      transition: transform 0.2s;
+    }
+    .author-photo-wrap[data-look]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    .author-photo-wrap[data-look]:hover {
+      transform: scale(1.02);
+    }
+    .author-photo-wrap[data-look]:hover .author-photo {
+      transform: none;
+    }
+    /* neon-duotone: greyscale photo tinted with the accent green */
+    .author-photo-wrap[data-look="neon-duotone"] .author-photo {
+      filter: grayscale(1) contrast(1.08);
+    }
+    .author-photo-wrap[data-look="neon-duotone"]::after {
+      background: var(--accent);
+      mix-blend-mode: multiply;
+      opacity: 0.4;
+    }
+    /* warm-tone: sepia-leaning, slightly richer colour */
+    .author-photo-wrap[data-look="warm-tone"] .author-photo {
+      filter: sepia(0.35) saturate(1.15) contrast(1.04);
+    }
+    /* cool-tone: cyan-tinted greyscale */
+    .author-photo-wrap[data-look="cool-tone"] .author-photo {
+      filter: grayscale(1) contrast(1.05) brightness(1.02);
+    }
+    .author-photo-wrap[data-look="cool-tone"]::after {
+      background: #3fd0ff;
+      mix-blend-mode: color;
+      opacity: 0.35;
+    }
+    /* rim-glow: natural colour, soft green edge light and a light vignette */
+    .author-photo-wrap[data-look="rim-glow"] .author-photo {
+      border-color: rgba(57, 255, 20, 0.6);
+      box-shadow: 0 0 0 1px rgba(57, 255, 20, 0.15), 0 0 18px rgba(57, 255, 20, 0.35);
+    }
+    .author-photo-wrap[data-look="rim-glow"]::after {
+      background: radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(0, 0, 0, 0.35) 100%);
+    }
+
     @media (max-width: 640px) {
       .about-layout {
         flex-direction: column;
@@ -502,5 +552,19 @@
       </div>
     </footer>
   </div>
+  <script>
+    // Pick a random photo look on each load, avoiding the one shown last time.
+    (function () {
+      var wrap = document.querySelector('.author-photo-wrap');
+      if (!wrap) return;
+      var looks = ['neon-duotone', 'warm-tone', 'cool-tone', 'rim-glow'];
+      var last = null;
+      try { last = localStorage.getItem('author-photo-look'); } catch (e) {}
+      var pool = looks.filter(function (look) { return look !== last; });
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      wrap.setAttribute('data-look', pick);
+      try { localStorage.setItem('author-photo-look', pick); } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
