@@ -16,10 +16,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Two jobs, so that the uploaded site is listed by GitHub before the deployment looks for it
+  # (in one job it sometimes was not yet), and so that re-running a failed deploy uploads nothing twice.
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -33,6 +32,13 @@ jobs:
         with:
           path: '.'
 
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
