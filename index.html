@@ -441,6 +441,22 @@
       display: flex;
       gap: 1.25rem;
     }
+
+    .visitor-counter {
+      flex-basis: 100%;
+      text-align: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .visitor-counter[hidden] { display: none; }
+
+    .visitor-counter .vc-num {
+      margin-left: 0.5em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
   </style>
 </head>
 <body>
@@ -563,6 +579,7 @@
         <a href="https://www.linkedin.com/in/julianpetrescu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://kv244.github.io/NeonSynth/">NeonSynth</a>
       </div>
+      <p class="visitor-counter" hidden><span>Visitors</span><span class="vc-num"></span></p>
     </footer>
   </div>
   <script>
@@ -782,6 +799,35 @@
 
       if (img.complete && img.naturalWidth) start();
       else img.addEventListener('load', start);
+    })();
+
+    // Visitor counter (Abacus, abacus.jasoncameron.dev), as on the NeonSynth page but with its own count.
+    // A browser adds 1 at most once every 24 hours; other loads, and copies on other hosts, only read.
+    // Hidden if the service can't be reached.
+    (function () {
+      var box = document.querySelector('.visitor-counter');
+      if (!box || !window.fetch) return;
+      var DAY = 24 * 60 * 60 * 1000;
+      var shouldCount = location.hostname === 'www.neonresearch.id';
+      try {
+        var last = Number(localStorage.getItem('neonresearch-visit') || 0);
+        if (last && Date.now() - last <= DAY) shouldCount = false;
+      } catch (e) {}
+
+      fetch('https://abacus.jasoncameron.dev/' + (shouldCount ? 'hit' : 'get') + '/www.neonresearch.id/visits', { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('counter ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (typeof data.value !== 'number') throw new Error('bad counter');
+          box.querySelector('.vc-num').textContent = data.value.toLocaleString();
+          box.hidden = false;
+          if (shouldCount) {
+            try { localStorage.setItem('neonresearch-visit', String(Date.now())); } catch (e) {}
+          }
+        })
+        .catch(function () {});
     })();
   </script>
 </body>
