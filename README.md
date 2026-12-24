@@ -11,3 +11,5 @@ NeonResearch laboratory homepage: applied AI, mathematical signal processing, an
 <a href="https://github.com/kv244/neonresearch">
   <img src="https://img.shields.io/badge/NEON%2F%2FRESEARCH-Principal-39ff14?style=flat-square&labelColor=0c0d0e" alt="NEON//RESEARCH – Principal">
 </a>
+
+[LinkedIn](https://www.linkedin.com/in/julianpetrescu) · [GitHub](https://github.com/kv244) · [NeonSynth](https://kv244.github.io/NeonSynth/)
