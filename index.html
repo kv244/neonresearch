@@ -36,7 +36,11 @@
           "@type": "Person",
           "name": "Razvan Julian Petrescu",
           "jobTitle": "Principal Investigator & Software Architect",
-          "url": "https://github.com/kv244"
+          "url": "https://github.com/kv244",
+          "sameAs": [
+            "https://www.linkedin.com/in/julianpetrescu",
+            "https://github.com/kv244"
+          ]
         },
         "description": "Independent applied AI and digital signal processing research laboratory.",
         "knowsAbout": [
@@ -181,6 +185,41 @@
       letter-spacing: 0.1em;
       color: var(--text-muted);
       margin-bottom: 1.75rem;
+    }
+
+    .about-layout {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .author-photo-wrap {
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .author-photo {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      display: block;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .author-photo:hover {
+      border-color: var(--accent);
+      transform: scale(1.02);
+    }
+
+    @media (max-width: 640px) {
+      .about-layout {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
     }
 
     .prose p {
@@ -348,13 +387,18 @@
 
     <section>
       <h2>About</h2>
-      <div class="prose">
-        <p>
-          <strong>NeonResearch</strong> is created and led by <strong>Razvan Julian Petrescu</strong>. We build verifiable, open-source audio architectures and explore machine learning methods for complex parameter spaces, waveform synthesis, and real-time sound design.
-        </p>
-        <p>
-          Our work bridges computational theory and running binaries—from zero-delay feedback analog modeling in C++20 to reinforcement learning and self-play systems.
-        </p>
+      <div class="about-layout">
+        <a href="https://www.linkedin.com/in/julianpetrescu" target="_blank" rel="noopener noreferrer" class="author-photo-wrap" aria-label="Razvan Julian Petrescu on LinkedIn">
+          <img src="./assets/images/julian-petrescu.jpg" alt="Razvan Julian Petrescu" class="author-photo" width="140" height="140" />
+        </a>
+        <div class="prose">
+          <p>
+            <strong>NeonResearch</strong> is created and led by <strong><a href="https://www.linkedin.com/in/julianpetrescu" target="_blank" rel="noopener noreferrer">Razvan Julian Petrescu</a></strong>. We build verifiable, open-source audio architectures and explore machine learning methods for complex parameter spaces, waveform synthesis, and real-time sound design.
+          </p>
+          <p>
+            Our work bridges computational theory and running binaries—from zero-delay feedback analog modeling in C++20 to reinforcement learning and self-play systems. Connect on <a href="https://www.linkedin.com/in/julianpetrescu" target="_blank" rel="noopener noreferrer">LinkedIn</a> or follow ongoing research on <a href="https://github.com/kv244" target="_blank" rel="noopener noreferrer">GitHub</a>.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -432,6 +476,7 @@
       <div>&copy; 2026 NeonResearch · Razvan Julian Petrescu</div>
       <div class="footer-links">
         <a href="https://github.com/kv244">GitHub</a>
+        <a href="https://www.linkedin.com/in/julianpetrescu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://kv244.github.io/NeonSynth/">NeonSynth</a>
       </div>
     </footer>
