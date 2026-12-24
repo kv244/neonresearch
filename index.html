@@ -1,1 +1,485 @@
-data:image/jpeg;base64,
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeonResearch — Applied AI, Audio DSP & Signal Processing Laboratory</title>
+  <meta name="description" content="NeonResearch is an independent engineering laboratory led by Razvan Julian Petrescu, building real-time audio DSP, deterministic C++20 systems, neural resynthesis, and applied reinforcement learning." />
+  <meta name="author" content="Razvan Julian Petrescu" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kv244.github.io/neonresearch/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kv244.github.io/neonresearch/" />
+  <meta property="og:title" content="NeonResearch — Applied AI & Audio Signal Processing Laboratory" />
+  <meta property="og:description" content="Independent engineering studio led by Razvan Julian Petrescu. Real-time C++20 audio synthesis, deep reinforcement learning, and deterministic DSP." />
+  <meta property="og:site_name" content="NeonResearch" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NeonResearch — Applied AI & Audio Signal Processing" />
+  <meta name="twitter:description" content="Real-time audio DSP, deterministic systems, and applied AI research by Razvan Julian Petrescu." />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ResearchOrganization",
+        "@id": "https://kv244.github.io/neonresearch/#organization",
+        "name": "NeonResearch",
+        "url": "https://kv244.github.io/neonresearch/",
+        "founder": {
+          "@type": "Person",
+          "name": "Razvan Julian Petrescu",
+          "jobTitle": "Principal Investigator & Software Architect",
+          "url": "https://github.com/kv244",
+          "sameAs": [
+            "https://www.linkedin.com/in/julianpetrescu",
+            "https://github.com/kv244"
+          ]
+        },
+        "description": "Independent applied AI and digital signal processing research laboratory.",
+        "knowsAbout": [
+          "Digital Signal Processing",
+          "Audio Synthesis",
+          "C++20 Audio Plugins",
+          "JUCE",
+          "Deep Reinforcement Learning",
+          "CUDA Acceleration"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://kv244.github.io/neonresearch/#website",
+        "url": "https://kv244.github.io/neonresearch/",
+        "name": "NeonResearch",
+        "publisher": {
+          "@id": "https://kv244.github.io/neonresearch/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0d0e;
+      --card-bg: #131517;
+      --border: #22262a;
+      --text: #e6e8ea;
+      --text-muted: #8b929a;
+      --accent: #39ff14;
+      --accent-dim: rgba(57, 255, 20, 0.4);
+      --accent-glow: rgba(57, 255, 20, 0.12);
+      --neural-blue: #70a5fd;
+      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 3rem 1.5rem;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 4.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2.25rem;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .brand-header:hover .brand-logo {
+      transform: scale(1.05);
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .brand-title-main {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .brand-slash {
+      color: var(--accent);
+      text-shadow: 0 0 8px var(--accent);
+      font-weight: 400;
+    }
+
+    .brand-title-sub {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .brand-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      letter-spacing: 0.08em;
+      margin-left: 0.35rem;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 1.25rem;
+    }
+
+    .lead {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      font-weight: 300;
+    }
+
+    section {
+      margin-bottom: 4rem;
+    }
+
+    h2 {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .about-layout {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .author-photo-wrap {
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .author-photo {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      display: block;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .author-photo:hover {
+      border-color: var(--accent);
+      transform: scale(1.02);
+    }
+
+    @media (max-width: 640px) {
+      .about-layout {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    .prose p {
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+      color: #cfd4d8;
+    }
+
+    .prose strong {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: #3b4249;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .project-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: var(--accent-glow);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid rgba(57, 255, 20, 0.25);
+    }
+
+    .project-badge.preview {
+      color: var(--neural-blue);
+      background: rgba(112, 165, 253, 0.12);
+      border-color: rgba(112, 165, 253, 0.25);
+    }
+
+    .video-preview-wrap {
+      margin: 1.25rem 0;
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-preview-wrap video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-links {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+
+    a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .focus-item {
+      padding: 1.25rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .focus-item h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .focus-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 2.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-header">
+        <svg class="brand-logo" width="30" height="30" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NeonResearch Neural Kernel Logo">
+          <!-- Neural / Kernel discrete impulse paths forming an abstract 'N' -->
+          <path d="M5 22L5 6L23 22L23 6" stroke="#39ff14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="drop-shadow(0 0 4px rgba(57, 255, 20, 0.45))"/>
+          <!-- Non-linear impulse kernel curve across nodes -->
+          <path d="M5 14C11 14 11 8 14 14C17 20 17 14 23 14" stroke="#70a5fd" stroke-width="1.4" stroke-dasharray="2 2" stroke-linecap="round"/>
+          <!-- Discrete lattice nodes -->
+          <circle cx="5" cy="6" r="2" fill="#39ff14"/>
+          <circle cx="5" cy="22" r="2" fill="#39ff14"/>
+          <circle cx="23" cy="6" r="2" fill="#39ff14"/>
+          <circle cx="23" cy="22" r="2" fill="#39ff14"/>
+          <circle cx="14" cy="14" r="1.5" fill="#70a5fd"/>
+        </svg>
+        <div class="brand-title-wrap">
+          <span class="brand-title-main">NEON</span><span class="brand-slash">//</span><span class="brand-title-sub">RESEARCH</span>
+          <span class="brand-meta">EST. 2026</span>
+        </div>
+      </div>
+      <h1>Applied intelligence, mathematical signal processing, and real-time audio systems.</h1>
+      <p class="lead">An independent engineering laboratory building deterministic, high-performance computing systems and AI-augmented creative software.</p>
+    </header>
+
+    <section>
+      <h2>About</h2>
+      <div class="about-layout">
+        <a href="https://www.linkedin.com/in/julianpetrescu" target="_blank" rel="noopener noreferrer" class="author-photo-wrap" aria-label="Razvan Julian Petrescu on LinkedIn">
+          <img src="./assets/images/julian-petrescu.jpg" alt="Razvan Julian Petrescu" class="author-photo" width="140" height="140" />
+        </a>
+        <div class="prose">
+          <p>
+            <strong>NeonResearch</strong> is created and led by <strong><a href="https://www.linkedin.com/in/julianpetrescu" target="_blank" rel="noopener noreferrer">Razvan Julian Petrescu</a></strong>. We build verifiable, open-source audio architectures and explore machine learning methods for complex parameter spaces, waveform synthesis, and real-time sound design.
+          </p>
+          <p>
+            Our work bridges computational theory and running binaries—from zero-delay feedback analog modeling in C++20 to reinforcement learning and self-play systems. Connect on <a href="https://www.linkedin.com/in/julianpetrescu" target="_blank" rel="noopener noreferrer">LinkedIn</a> or follow ongoing research on <a href="https://github.com/kv244" target="_blank" rel="noopener noreferrer">GitHub</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-title">NeonSynth</span>
+          <span class="project-badge">Shipped · v1.18.2</span>
+        </div>
+        <p class="project-desc">
+          Open-source learning synthesizer and pedagogical companion textbook. Virtual analog, sample, and granular engines with zero-delay state-variable filters, Volterra non-linear kernels, and live C++ code inspection.
+        </p>
+        <div class="video-preview-wrap">
+          <video controls playsinline preload="metadata" poster="https://kv244.github.io/NeonSynth/assets/images/social-preview.png" aria-label="NeonSynth v1.18.3 Architectural Teaser">
+            <source src="neonsynth-teaser-v1.18.3.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="project-links">
+          <a href="https://kv244.github.io/NeonSynth/">Project Page</a>
+          <a href="https://github.com/kv244/NeonSynth">Source Code</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-title">MLTrain / AlphaZero Engine</span>
+          <span class="project-badge">Active Engine</span>
+        </div>
+        <p class="project-desc">
+          Deep reinforcement learning architecture utilizing AlphaZero-style self-play, PyTorch CUDA training pipelines, and batched Monte Carlo Tree Search (MCTS) for deterministic combinatorial gaming.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com/kv244/MLTrain">Repository</a>
+          <a href="https://c4star.com">Web Platform</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-title">Neural Resynthesis & Spectral CUDA</span>
+          <span class="project-badge preview">Research Preview</span>
+        </div>
+        <p class="project-desc">
+          Cycle-accurate harmonic resynthesis, real-time Volterra filter stages, and GPU-accelerated spectral analysis kernels for low-latency audio feature extraction.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com/kv244/VolterraFilter">VolterraFilter</a>
+          <a href="https://github.com/kv244/SpectralWaterfall">SpectralWaterfall</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Research Vectors</h2>
+      <div class="focus-grid">
+        <div class="focus-item">
+          <h3>Deterministic DSP</h3>
+          <p>SIMD-vectorized, memory-safe audio signal chains designed for zero-drop real-time threads.</p>
+        </div>
+        <div class="focus-item">
+          <h3>Reinforcement Learning</h3>
+          <p>Self-play neural network evaluation and accelerated search tree algorithms.</p>
+        </div>
+        <div class="focus-item">
+          <h3>Open Pedagogical Tools</h3>
+          <p>Software coupled directly with mathematical derivations and transparent code views.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 NeonResearch · Razvan Julian Petrescu</div>
+      <div class="footer-links">
+        <a href="https://github.com/kv244">GitHub</a>
+        <a href="https://www.linkedin.com/in/julianpetrescu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://kv244.github.io/NeonSynth/">NeonSynth</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
