@@ -13,8 +13,9 @@
 <text x="70" y="305" font-family="'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace" font-size="42" font-weight="600" letter-spacing="1" fill="#ffffff">Razvan Julian Petrescu</text>
 <text x="70" y="347" font-family="'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace" font-size="22" letter-spacing="2" fill="#39ff14">Principal, Neon Research</text>
 <g font-family="'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace" font-size="20" fill="#cfd4d8">
-<text x="70" y="425"><tspan fill="#39ff14">M</tspan>  +66 92 706 8593</text>
-<text x="70" y="465"><tspan fill="#39ff14">E</tspan>  Julian.petrescu@live.com.sg</text>
-<text x="70" y="505"><tspan fill="#39ff14">A</tspan>  3399/105 Rama 4, Khlong Tan, Khlong Toei,</text>
-<text x="70" y="535" dx="32">Bangkok 10110 Thailand</text>
+<text x="70" y="410"><tspan fill="#39ff14">M</tspan>  +66 92 706 8593</text>
+<text x="70" y="445"><tspan fill="#39ff14">E</tspan>  Julian.petrescu@live.com.sg</text>
+<text x="70" y="480"><tspan fill="#39ff14">W</tspan>  www.neonresearch.id</text>
+<text x="70" y="515"><tspan fill="#39ff14">A</tspan>  3399/105 Rama 4, Khlong Tan, Khlong Toei,</text>
+<text x="70" y="545" dx="32">Bangkok 10110 Thailand</text>
 </g></svg>
