@@ -132,13 +132,18 @@
         }
       },
       {
-        "@type": "VideoObject",
-        "name": "NeonSynth v1.18.3 teaser",
-        "description": "Short video teaser of NeonSynth, the open-source learning synthesizer.",
-        "thumbnailUrl": "https://kv244.github.io/NeonSynth/assets/images/social-preview.png",
-        "contentUrl": "https://www.neonresearch.id/neonsynth-teaser-v1.18.3.mp4",
-        "uploadDate": "2026-12-24T12:26:08+08:00",
-        "duration": "PT0M42S",
+        "@type": "Book",
+        "@id": "https://www.neonresearch.id/#dsp-book",
+        "name": "The DSP Behind NeonSynth",
+        "description": "A comprehensive introduction to DSP and audio programming: the mathematics, the C++ and the listening labs behind the NeonSynth synthesizer. Volume 2 of the NeonSynth documentation.",
+        "url": "https://kv244.github.io/NeonSynth/download/book/",
+        "image": "https://www.neonresearch.id/assets/images/dsp-behind-neonsynth-cover.webp",
+        "bookFormat": "https://schema.org/EBook",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "author": {
+          "@id": "https://www.neonresearch.id/#julian-petrescu"
+        },
         "publisher": {
           "@id": "https://www.neonresearch.id/#organization"
         }
@@ -439,19 +444,69 @@
       border-color: rgba(112, 165, 253, 0.25);
     }
 
-    .video-preview-wrap {
+    .book-feature {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
       margin: 1.25rem 0;
-      background: #000;
+      padding: 1.25rem;
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 6px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
 
-    .video-preview-wrap video {
-      width: 100%;
+    .book-cover {
+      flex-shrink: 0;
+      border-bottom: 0;
+    }
+
+    .book-cover img {
+      width: 170px;
       height: auto;
       display: block;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .book-volume {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .book-feature h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      margin: 0.25rem 0 0.6rem;
+    }
+
+    .book-feature p {
+      font-size: 0.9rem;
+      color: #cfd4d8;
+      margin-bottom: 0.75rem;
+    }
+
+    .book-pdf {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      border: 1px solid var(--accent-dim);
+      border-radius: 4px;
+      padding: 0.45rem 0.9rem;
+    }
+
+    .book-pdf:hover {
+      background: var(--accent-glow);
+    }
+
+    @media (max-width: 640px) {
+      .book-feature {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
 
     .project-desc {
@@ -578,11 +633,18 @@
         <p class="project-desc">
           Open-source learning synthesizer and pedagogical companion textbook. Virtual analog, sample, and granular engines with zero-delay state-variable filters, Volterra non-linear kernels, and live C++ code inspection.
         </p>
-        <div class="video-preview-wrap">
-          <video controls playsinline preload="metadata" poster="https://kv244.github.io/NeonSynth/assets/images/social-preview.png" aria-label="NeonSynth v1.18.3 Architectural Teaser">
-            <source src="neonsynth-teaser-v1.18.3.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
+        <!-- /download/book/ on the NeonSynth site always serves the latest release's PDF, so this needs no edit per release. -->
+        <div class="book-feature">
+          <a class="book-cover" href="https://kv244.github.io/NeonSynth/download/book/" tabindex="-1" aria-hidden="true">
+            <img src="/assets/images/dsp-behind-neonsynth-cover.webp" alt="" width="440" height="545" />
+          </a>
+          <div>
+            <span class="book-volume">Volume 2 · Free book</span>
+            <h4>The DSP Behind NeonSynth</h4>
+            <p>A comprehensive introduction to DSP and audio programming, in more than 200 pages. It derives the mathematics, explains the C++ that runs it, and lets you hear the result in guided listening labs.</p>
+            <p>Written for programmers, sound designers and synthesists.</p>
+            <a class="book-pdf" href="https://kv244.github.io/NeonSynth/download/book/">Download the PDF</a>
+          </div>
         </div>
         <div class="project-links">
           <a href="https://kv244.github.io/NeonSynth/">Project Page</a>
